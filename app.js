@@ -218,6 +218,11 @@ function comparisonNote(row) {
     '</strong><br>' + escape(note) + (links ? ' ' + links : '') + '</p>';
 }
 
+function fixedNote(row) {
+  if (!row.fixed) return "";
+  return Object.entries(row.fixed).map(([key, fix]) => '<p class="detail-note"><strong>20' + key.slice(1) +
+    '학년도 수치 보정</strong><br>원본 엑셀에 비어 있거나 0으로 들어가 ' + escape(fix.source) + ' 값을 넣었습니다.</p>').join("");
+}
 
 function showDetail(row) {
   const older = previousRate(row);
@@ -238,7 +243,7 @@ function showDetail(row) {
   }).join("");
   const warning = row.blocked ? '<p class="detail-note">같은 대학·계열·모집단위가 원본에 여러 행으로 있어 연도별 행을 개별 표시합니다.</p>' : "";
   byId("detail-content").innerHTML = detailNotice(row) + '<h3 class="detail-label">경쟁률 비교</h3><div class="detail-values">' +
-    comparison + '</div>' + comparisonNote(row) + warning +
+    comparison + '</div>' + comparisonNote(row) + fixedNote(row) + warning +
     '<h3 class="detail-label">2026학년도 전형요소</h3>' + detailPlans(row);
   detail.showModal();
 }

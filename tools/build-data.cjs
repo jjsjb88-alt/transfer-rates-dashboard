@@ -3,6 +3,7 @@ const path = require("node:path");
 const { matchAdmission } = require("./admission-rules.cjs");
 const nameReview = require("./major-matches.json");
 const admissionNotices = require("./admission-notices.json");
+const competitionFixes = require("./competition-fixes.json");
 
 const sheets = JSON.parse(fs.readFileSync(process.argv[2], "utf8").replace(/^\uFEFF/, ""));
 const admissions = matchAdmission(sheets["전형정보"]);
@@ -43,15 +44,32 @@ function rate(raw) {
   return match ? Number(match[1]) : null;
 }
 
-function readTrack(name) {
+// 원본 엑셀에 비어 있거나 0으로 들어간 경쟁률을 대학알리미 공시값으로 채운다. 원래 값은 fix.from에 남긴다.
+const fixKey = (track, year, school, field, major) =>
+  JSON.stringify([track, year, ...[school, field, major].map(item => item.normalize("NFC").replace(/\s+/g, ""))]);
+const fixIndex = new Map(competitionFixes.map(fix => [fixKey(fix.track, fix.year, fix.school, fix.field, fix.major), fix]));
+if (fixIndex.size !== competitionFixes.length) throw new Error("Duplicate competition fix");
+const appliedFixes = new Set();
+
+function readTrack(name, track, year) {
   const header = sheets[name].findIndex(row => row[0].trim() === "대학" && row[3].trim() === "모집단위");
   if (header < 0) throw new Error("Missing competition header in " + name);
   return sheets[name].slice(header + 1).flatMap((row) => {
     const [school, field, division, major, capacity, applicants, competition] = row.map(value => value.trim());
-    return school && major ? [{
+    if (!school || !major) return [];
+    const record = {
       school, field, division: division === "-" ? "" : division, major,
       capacity: count(capacity, true), applicants: count(applicants), rate: rate(competition)
-    }] : [];
+    };
+    const key = fixKey(track, year, school, field, major);
+    const fix = fixIndex.get(key);
+    if (fix) {
+      if (appliedFixes.has(key)) throw new Error("Competition fix matches several rows: " + key);
+      appliedFixes.add(key);
+      record.fix = { from: [record.capacity, record.applicants, record.rate], source: fix.source };
+      [record.capacity, record.applicants, record.rate] = fix.value;
+    }
+    return [record];
   });
 }
 
@@ -123,6 +141,7 @@ function append(track, older, newer, blocked = false, decision = null, review = 
   records.push({
     track, school: row.school, field: row.field, division: row.division, major: row.major,
     y25: facts(older), y26: facts(newer), blocked, admission,
+    ...(older?.fix || newer?.fix ? { fixed: { ...(older?.fix ? { y25: older.fix } : {}), ...(newer?.fix ? { y26: newer.fix } : {}) } } : {}),
     ...(notice !== undefined ? { notice } : {}),
     ...(decision ? { comparison: { previousName: older.major, note: decision.note, sources: decision.sources } } : {}),
     ...(review ? { review: true } : {})
@@ -130,8 +149,8 @@ function append(track, older, newer, blocked = false, decision = null, review = 
 }
 
 for (const [track, suffix] of Object.entries(tracks)) {
-  const older = readTrack("경쟁률2025" + suffix);
-  const newer = readTrack("경쟁률2026" + suffix);
+  const older = readTrack("경쟁률2025" + suffix, track, 2025);
+  const newer = readTrack("경쟁률2026" + suffix, track, 2026);
   const past = indexYear(older);
   const current = indexYear(newer);
   const names = reviewedNames(track, past, current);
@@ -169,11 +188,13 @@ if (totalSources !== records.length + pairedTotal) throw new Error("Competition 
 if (records.some(row => row.y25?.some(value => value != null && !Number.isFinite(value)) || row.y26?.some(value => value != null && !Number.isFinite(value)))) {
   throw new Error("Non-finite competition metric");
 }
-const unmatchedNotices = [...noticeIndex.keys()].filter(key => !matchedNotices.has(key));
+const unusedFixes = [...fixIndex.keys()].filter(key => !appliedFixes.has(key));
+if (unusedFixes.length) throw new Error("Competition fixes without a workbook row: " + unusedFixes.join(", "));
+const unmatchedNotices =[...noticeIndex.keys()].filter(key => !matchedNotices.has(key));
 if (unmatchedNotices.length) throw new Error("Admission notices without a current competition row: " + unmatchedNotices.join(", "));
 const data = { title: "2026 편입통합검색.xlsx", schools: schools.size, totalSources, counts, records, admissions: profiles, notices };
 const payload = JSON.stringify(data).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
 fs.writeFileSync(path.join(__dirname, "..", "data.js"), "window.TRANSFER_DATA = " + payload + ";\n");
-console.log(JSON.stringify({ schools: schools.size, sourceRows: totalSources, records: records.length, counts, linkedRows: records.filter(row => row.admission != null).length, profiles: profiles.length, noticeRows: records.filter(row => row.notice != null).length }));
+console.log(JSON.stringify({ schools: schools.size, sourceRows: totalSources, records: records.length, counts, linkedRows: records.filter(row => row.admission != null).length, profiles: profiles.length, noticeRows: records.filter(row => row.notice != null).length, fixedValues: appliedFixes.size }));
 
 
