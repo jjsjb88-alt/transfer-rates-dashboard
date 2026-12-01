@@ -2,11 +2,13 @@
 
 const byId = (id) => document.getElementById(id);
 const data = window.TRANSFER_DATA;
+const current = window.TRANSFER_2027;
 const filters = byId("filters");
 const search = byId("keyword");
 const school = byId("school");
 const field = byId("field");
 const sort = byId("sort");
+const year = byId("year");
 const results = byId("results");
 const frame = byId("table-frame");
 const pagination = byId("pagination");
@@ -25,6 +27,16 @@ const peopleText = (value) => value == null ? "—" : number.format(value) + "�
 const escape = (text) => String(text).replace(/[&<>"']/g, (character) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[character]);
+const isCurrentYear = () => year.value === "2027";
+const sameUnitKey = (row) => [row.school, row.track, fold(row.major).replace(/[·ㆍ]/g, "")].join("|");
+const historicalUnits = new Map();
+const currentUnits = new Map();
+for (const [records, index] of [[data?.records, historicalUnits], [current?.records, currentUnits]]) {
+  for (const row of records || []) {
+    const key = sameUnitKey(row);
+    index.set(key, index.has(key) ? null : row);
+  }
+}
 
 let page = 1;
 let rowsOnPage = [];
@@ -95,34 +107,102 @@ function showTable(row, index) {
     '</td><td data-label="2026 전형요소" class="factor-cell">' + factorPreview(row) + noticePreview(row) + '</td></tr>';
 }
 
+function previousCurrentUnit(row) {
+  if (row.kind === "공동" || row.units || currentUnits.get(sameUnitKey(row)) !== row) return null;
+  const previous = historicalUnits.get(sameUnitKey(row));
+  if (!previous?.y26 || previous.label || previous.review || previous.pool?.y26 || previous.check?.includes("y26")) return null;
+  if (row.field && previous.field && fold(row.field) !== fold(previous.field)) return null;
+  return previous.y26;
+}
+
+function currentSeatsText(row) {
+  return [row.kind, peopleText(row.seats)].filter(Boolean).join(" ");
+}
+
+function currentRateStatus(info) {
+  return info.asOf ? info.rateStatus + " · " + info.asOf : info.notice || "경쟁률 미공개";
+}
+
+function currentLink(label, url) {
+  return url ? '<a href="' + escape(url) + '" target="_blank" rel="noopener">' + label + ' ↗</a>' : "";
+}
+
+function showCurrentTable(row, index) {
+  const info = current.schools[row.school];
+  const prior = previousCurrentUnit(row);
+  return '<tr><td><span class="school-name">' + escape(row.school) +
+    '</span><button class="major-link" type="button" data-index="' + index + '">' + escape(row.major) +
+    '</button></td><td data-label="계열"><span class="field-badge">' + escape(row.field || "—") +
+    '</span></td><td data-label="2026 경쟁률">' + rateText(prior?.[2]) +
+    '</td><td data-label="2027 경쟁률" class="current">' + rateText(row.rate) +
+    '</td><td data-label="2027 지원">' + peopleText(row.apps) +
+    '</td><td data-label="2027 모집">' + escape(currentSeatsText(row)) +
+    '</td><td data-label="2027 지원현황" class="factor-cell">' + escape(currentRateStatus(info)) +
+    '</td></tr>';
+}
+
+function renderYearLabels(track) {
+  const latest = isCurrentYear();
+  const headers = latest
+    ? ["2026 경쟁률", "2027 경쟁률", "2027 지원", "2027 모집", "2027 지원현황"]
+    : ["2025 경쟁률", "2026 경쟁률", "증감", "2026 모집", "2026 전형요소"];
+  ["previous", "current", "extra", "seats", "last"].forEach((key, i) => {
+    byId("head-" + key).textContent = headers[i];
+  });
+  byId("table-caption").textContent = headers.join(" · ");
+  sort.options[1].textContent = (latest ? "2027" : "2026") + " 경쟁률 높은 순";
+  sort.options[2].textContent = (latest ? "2027" : "2026") + " 경쟁률 낮은 순";
+  sort.options[3].disabled = latest;
+  if (latest && sort.value === "change") sort.value = "school";
+  const status = byId("year-status");
+  status.hidden = !latest;
+  if (!latest) return;
+  const info = current.schools[school.value];
+  if (!info) {
+    status.textContent = "공식 모집인원을 확인한 대학부터 표시합니다. 접수 중 경쟁률에는 집계 시각을 표시합니다.";
+    return;
+  }
+  const total = info.totals[track];
+  const summary = info.snapshot?.[track];
+  status.innerHTML = '<strong>' + escape(school.value) + ' ' + trackName[track] + '</strong> · 전체 모집 ' +
+    escape(typeof total === "number" ? peopleText(total) : total) +
+    (summary ? ' · 지원 ' + peopleText(summary[1]) + ' · ' + rateText(summary[2]) + ' 대 1' : '') +
+    ' · ' + escape(currentRateStatus(info)) + ' ' +
+    currentLink("모집요강", info.guide) + (info.rates ? ' · ' + currentLink("최신 지원현황", info.rates) : '');
+}
+
 function render() {
+  const latest = isCurrentYear();
   const track = filters.elements.track.value;
   const keywords = search.value.trim().split(/\s+/).filter(Boolean).map(fold);
-  const candidates = data.records.filter(row => row.track === track);
+  const candidates = (latest ? current.records : data.records).filter(row => row.track === track);
   setOptions(school, candidates.map(row => row.school));
   const atSchool = candidates.filter(row => !school.value || row.school === school.value);
   setOptions(field, atSchool.map(row => row.field));
   const filtered = atSchool.filter(row => {
     if (field.value && row.field !== field.value) return false;
     if (!keywords.length) return true;
-    const text = fold([row.school, row.major, row.label, row.comparison?.previousName, row.division, row.field].join(" "));
+    const text = fold([row.school, row.major, row.label, row.comparison?.previousName, row.division, row.field, ...(row.units || [])].join(" "));
     return keywords.every(keyword => text.includes(keyword));
-  }).sort(comparators[sort.value]);
+  });
+  renderYearLabels(track);
+  const metric = latest && (sort.value === "high" || sort.value === "low");
+  filtered.sort(metric ? metricSort(row => row.rate, sort.value === "high") : comparators[sort.value]);
 
   totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   page = Math.min(page, totalPages);
   const start = (page - 1) * pageSize;
   rowsOnPage = filtered.slice(start, start + pageSize);
-  results.innerHTML = rowsOnPage.map(showTable).join("");
+  results.innerHTML = rowsOnPage.map(latest ? showCurrentTable : showTable).join("");
   frame.hidden = !filtered.length;
   byId("empty").hidden = Boolean(filtered.length);
   pagination.hidden = totalPages <= 1;
   byId("previous").disabled = page <= 1;
   byId("next").disabled = page >= totalPages;
   byId("page-label").textContent = number.format(page) + " / " + number.format(totalPages);
-  const comparable = filtered.filter(row => change(row) != null).length;
+  const comparable = filtered.filter(row => latest ? row.rate != null : change(row) != null).length;
   byId("result-summary").textContent = trackName[track] + " · " +
-    number.format(filtered.length) + "개 결과 · 두 해 비교 " + number.format(comparable) + "개";
+    number.format(filtered.length) + "개 결과 · " + (latest ? "경쟁률 공개 " : "두 해 비교 ") + number.format(comparable) + "개";
 }
 
 const matchNames = {
@@ -262,20 +342,45 @@ function showDetail(row) {
   detail.showModal();
 }
 
+function showCurrentDetail(row) {
+  const info = current.schools[row.school];
+  const prior = previousCurrentUnit(row);
+  byId("detail-meta").textContent = [row.school, row.division, row.field, trackName[row.track]].filter(Boolean).join(" · ");
+  byId("detail-title").textContent = row.major;
+  const older = prior ? '<div class="detail-year"><div class="year-heading"><strong>2026학년도</strong>' +
+    '<span class="year-rate">' + rateText(prior[2]) + '</span></div><p>모집 ' + peopleText(prior[0]) +
+    '<br>지원 ' + peopleText(prior[1]) + '</p></div>' : "";
+  byId("detail-content").innerHTML = '<h3 class="detail-label">모집 및 지원 현황</h3><div class="detail-values">' +
+    older + '<div class="detail-year current-year"><div class="year-heading"><strong>2027학년도</strong>' +
+    '<span class="year-rate">' + rateText(row.rate) + (row.rate == null ? "" : "<small>대 1</small>") +
+    '</span></div><p>모집 ' + escape(currentSeatsText(row)) + '<br>지원 ' + peopleText(row.apps) +
+    '<br>' + escape(currentRateStatus(info)) + '</p></div></div>' +
+    (row.units ? '<p class="detail-note"><strong>공동 모집 범위</strong><br>' + escape(row.units.join(" · ")) + '</p>' : "") +
+    (row.note ? '<p class="detail-note">' + escape(row.note) + '</p>' : "") +
+    (info.note ? '<p class="detail-note">' + escape(info.note) + '</p>' : "") +
+    '<p class="detail-note">' + currentLink("2027 모집요강", info.guide) +
+    (info.rates ? ' · ' + currentLink("최신 지원현황", info.rates) : "") + '</p>';
+  detail.showModal();
+}
+
 function resetPage() {
   page = 1;
   render();
 }
 
 if (data) {
-  byId("source").textContent = "원본 " + data.title + " · 2025·2026학년도 일반·학사 경쟁률 4개 시트와 전형정보 시트";
+  if (!current) year.querySelector('option[value="2027"]').disabled = true;
+  if (!current || new URLSearchParams(location.search).get("year") === "2026") year.value = "2026";
+  byId("source").textContent = "2025·2026학년도는 " + data.title + "을 사용했습니다. 2027학년도는 대학별 모집요강과 공식 지원현황을 사용했습니다.";
   filters.addEventListener("submit", (event) => event.preventDefault());
   filters.addEventListener("change", (event) => {
     if (event.target !== search) resetPage();
   });
   search.addEventListener("input", resetPage);
   byId("reset-filters").addEventListener("click", () => {
+    const selectedYear = year.value;
     filters.reset();
+    year.value = selectedYear;
     resetPage();
   });
   byId("previous").addEventListener("click", () => {
@@ -292,7 +397,7 @@ if (data) {
   });
   results.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-index]");
-    if (button) showDetail(rowsOnPage[Number(button.dataset.index)]);
+    if (button) (isCurrentYear() ? showCurrentDetail : showDetail)(rowsOnPage[Number(button.dataset.index)]);
   });
   detail.addEventListener("click", (event) => {
     if (event.target === detail) {

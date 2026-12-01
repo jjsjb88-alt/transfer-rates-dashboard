@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="대학·모집단위별 2025·2026학년도 편입 경쟁률과 2026학년도 전형요소를 확인합니다.">
+  <meta name="description" content="2025~2027학년도 대학별 편입 경쟁률과 모집인원을 확인합니다.">
   <meta name="theme-color" content="#ffbf00">
   <title>편입 통합검색 · 에듀윌</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261201">
   <script src="data.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="data-2027.js?v=20261201" defer></script>
+  <script src="app.js?v=20261201" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -17,7 +18,7 @@
         <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
         <strong>에듀윌</strong><span class="brand-context">편입 상담</span>
       </span>
-      <span class="masthead-context">2025 · 2026학년도</span>
+      <span class="masthead-context">2025~2027학년도</span>
     </div>
   </header>
 
@@ -45,6 +46,10 @@
           </fieldset>
         </div>
         <div class="filter-grid">
+          <label>학년도<select id="year">
+            <option value="2027" selected>2027학년도</option>
+            <option value="2026">2025·2026학년도</option>
+          </select></label>
           <label>대학<select id="school"><option value="">전체 대학</option></select></label>
           <label>계열<select id="field"><option value="">전체 계열</option></select></label>
           <label>정렬<select id="sort">
@@ -61,13 +66,14 @@
         <div><h2>모집단위별 경쟁률</h2><p id="result-summary" aria-live="polite">자료를 불러오는 중입니다.</p></div>
         <p class="key">경쟁률 단위 <strong>대 1</strong></p>
       </div>
+      <p class="year-status" id="year-status" hidden></p>
       <div id="table-frame" class="table-frame" hidden>
         <table>
-          <caption class="sr-only">대학별 2025·2026학년도 경쟁률과 모집인원, 2026학년도 전형요소</caption>
+          <caption id="table-caption" class="sr-only">대학별 편입 경쟁률과 모집인원</caption>
           <thead><tr>
             <th scope="col">대학 · 모집단위</th><th scope="col">계열</th>
-            <th scope="col">2025 경쟁률</th><th scope="col" class="current-head">2026 경쟁률</th>
-            <th scope="col">증감</th><th scope="col">2026 모집</th><th scope="col">2026 전형요소</th>
+            <th scope="col" id="head-previous">2025 경쟁률</th><th scope="col" class="current-head" id="head-current">2026 경쟁률</th>
+            <th scope="col" id="head-extra">증감</th><th scope="col" id="head-seats">2026 모집</th><th scope="col" id="head-last">2026 전형요소</th>
           </tr></thead>
           <tbody id="results"></tbody>
         </table>
