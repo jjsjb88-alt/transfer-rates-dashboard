@@ -88,6 +88,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .major-link { text-align: left; font-weight: 850; color: var(--ink); line-height: 1.35; overflow-wrap: anywhere; padding: .1rem 0; background: transparent; border: 0; font-size: 1rem; }
 .major-link:hover { text-decoration: underline; text-decoration-color: #a87b02; text-underline-offset: 4px; }
 .former-name { display: block; font-size: .84rem; color: var(--muted); margin-top: .22rem; }
+.rate-tag { display: block; font-size: .74rem; font-weight: 700; color: var(--muted); margin-top: .12rem; }
 .field-badge { display: inline-block; color: #574c35; background: #f3eee0; font-size: .84rem; padding: .20rem .48rem; border-radius: 5px; }
 .current-head { background: #f7e6a8; color: #4c3a0b; }
 .current { background: #fff6d9; color: #332505; font-size: 1.04rem; font-weight: 850; }

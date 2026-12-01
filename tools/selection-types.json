@@ -1,0 +1,1250 @@
+[
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "경영공학과",
+  "value": [
+   6,
+   20
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "경영공학과",
+  "value": [
+   12,
+   83
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "공공정책학과",
+  "value": [
+   13,
+   88
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "공공정책학과",
+  "value": [
+   5,
+   20
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "공공정책학과(야)",
+  "value": [
+   4,
+   7
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "공공정책학과(야)",
+  "value": [
+   17,
+   42
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "물리학과",
+  "value": [
+   7,
+   16
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "물리학과",
+  "value": [
+   3,
+   7
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "사회복지학과",
+  "value": [
+   5,
+   71
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "사회복지학과",
+  "value": [
+   3,
+   15
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "생명자원학부/동물생명공학전공",
+  "value": [
+   2,
+   7
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "생명자원학부/동물생명공학전공",
+  "value": [
+   6,
+   31
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "생명자원학부/식량생명공학전공",
+  "value": [
+   10,
+   45
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "생명자원학부/식량생명공학전공",
+  "value": [
+   3,
+   8
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "수학과",
+  "value": [
+   3,
+   6
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "수학과",
+  "value": [
+   11,
+   23
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "예체능",
+  "major": "스포츠경영학과",
+  "value": [
+   5,
+   36
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "예체능",
+  "major": "스포츠경영학과",
+  "value": [
+   6,
+   99
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "식품영양학과",
+  "value": [
+   6,
+   49
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "식품영양학과",
+  "value": [
+   3,
+   12
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "신소재공학과",
+  "value": [
+   5,
+   23
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "신소재공학과",
+  "value": [
+   12,
+   105
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "심리치료학과",
+  "value": [
+   3,
+   51
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "심리치료학과",
+  "value": [
+   2,
+   8
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "아시아중동학부/몽골학전공",
+  "value": [
+   5,
+   16
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "아시아중동학부/몽골학전공",
+  "value": [
+   3,
+   11
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "아시아중동학부/일본학전공",
+  "value": [
+   6,
+   42
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "아시아중동학부/일본학전공",
+  "value": [
+   3,
+   14
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "아시아중동학부/중국학전공",
+  "value": [
+   4,
+   11
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "아시아중동학부/중국학전공",
+  "value": [
+   8,
+   38
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "아시아중동학부/중동학전공",
+  "value": [
+   6,
+   16
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "아시아중동학부/중동학전공",
+  "value": [
+   3,
+   7
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "에너지공학과",
+  "value": [
+   9,
+   57
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "에너지공학과",
+  "value": [
+   4,
+   18
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "영어과",
+  "value": [
+   10,
+   63
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "영어과",
+  "value": [
+   5,
+   20
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "유럽중남미학부/러시아학전공",
+  "value": [
+   4,
+   9
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "유럽중남미학부/러시아학전공",
+  "value": [
+   6,
+   15
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "유럽중남미학부/스페인중남미학전공",
+  "value": [
+   5,
+   22
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "유럽중남미학부/스페인중남미학전공",
+  "value": [
+   3,
+   8
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "유럽중남미학부/프랑스학전공",
+  "value": [
+   2,
+   4
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "유럽중남미학부/프랑스학전공",
+  "value": [
+   4,
+   18
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "제약공학과",
+  "value": [
+   2,
+   23
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "제약공학과",
+  "value": [
+   2,
+   14
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "화학과",
+  "value": [
+   5,
+   32
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "화학과",
+  "value": [
+   2,
+   10
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "성균관대(인문)",
+  "field": "인문",
+  "major": "경영학과",
+  "value": [
+   20,
+   527
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "성균관대(인문)",
+  "field": "인문",
+  "major": "경영학과",
+  "value": [
+   8,
+   282
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(인문)",
+  "field": "인문",
+  "major": "경영학과",
+  "value": [
+   16,
+   302
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(인문)",
+  "field": "인문",
+  "major": "경영학과",
+  "value": [
+   15,
+   614
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "성균관대(인문)",
+  "field": "인문",
+  "major": "경제학과",
+  "value": [
+   4,
+   102
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "성균관대(인문)",
+  "field": "인문",
+  "major": "경제학과",
+  "value": [
+   8,
+   195
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(인문)",
+  "field": "인문",
+  "major": "경제학과",
+  "value": [
+   5,
+   174
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(인문)",
+  "field": "인문",
+  "major": "경제학과",
+  "value": [
+   5,
+   60
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(인문)",
+  "field": "인문",
+  "major": "프랑스어문학과",
+  "value": [
+   5,
+   154
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(인문)",
+  "field": "인문",
+  "major": "프랑스어문학과",
+  "value": [
+   3,
+   30
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "건설환경공학부",
+  "value": [
+   7,
+   130
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "건설환경공학부",
+  "value": [
+   3,
+   31
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "기계공학부",
+  "value": [
+   18,
+   225
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "기계공학부",
+  "value": [
+   6,
+   76
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "기계공학부",
+  "value": [
+   6,
+   62
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "기계공학부",
+  "value": [
+   14,
+   183
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "반도체융합공학과",
+  "value": [
+   5,
+   46
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "반도체융합공학과",
+  "value": [
+   6,
+   127
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "소프트웨어학과",
+  "value": [
+   13,
+   288
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "소프트웨어학과",
+  "value": [
+   5,
+   119
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "소프트웨어학과",
+  "value": [
+   20,
+   314
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "소프트웨어학과",
+  "value": [
+   6,
+   121
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "수학과",
+  "value": [
+   3,
+   35
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "수학과",
+  "value": [
+   6,
+   76
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "신소재공학부",
+  "value": [
+   9,
+   132
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "신소재공학부",
+  "value": [
+   3,
+   40
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "신소재공학부",
+  "value": [
+   6,
+   94
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "신소재공학부",
+  "value": [
+   3,
+   33
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "에너지학과",
+  "value": [
+   3,
+   29
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "에너지학과",
+  "value": [
+   6,
+   129
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "전자전기공학부",
+  "value": [
+   10,
+   131
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "전자전기공학부",
+  "value": [
+   26,
+   488
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "전자전기공학부",
+  "value": [
+   10,
+   116
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "전자전기공학부",
+  "value": [
+   39,
+   539
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "화학공학부",
+  "value": [
+   20,
+   256
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "화학공학부",
+  "value": [
+   6,
+   96
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "화학공학부",
+  "value": [
+   10,
+   164
+  ],
+  "label": "유형1",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2026,
+  "school": "성균관대(자연)",
+  "field": "자연",
+  "major": "화학공학부",
+  "value": [
+   6,
+   63
+  ],
+  "label": "유형2",
+  "source": "진학어플라이 2026학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "생명과학부/미생물학전공",
+  "value": [
+   2,
+   4
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "생명과학부/미생물학전공",
+  "value": [
+   5,
+   26
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "생명과학부/생명과학전공",
+  "value": [
+   12,
+   79
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "생명과학부/생명과학전공",
+  "value": [
+   5,
+   16
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "의생명공학부",
+  "value": [
+   3,
+   13
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "의생명공학부",
+  "value": [
+   4,
+   35
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "환경원예조경학부/녹지조경학전공",
+  "value": [
+   4,
+   6
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "환경원예조경학부/녹지조경학전공",
+  "value": [
+   10,
+   39
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "환경원예조경학부/환경원예학전공",
+  "value": [
+   12,
+   41
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "자연",
+  "major": "환경원예조경학부/환경원예학전공",
+  "value": [
+   5,
+   14
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "환경자원경제학과",
+  "value": [
+   6,
+   19
+  ],
+  "label": "유형 II",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ },
+ {
+  "track": "general",
+  "year": 2025,
+  "school": "단국대(천안)",
+  "field": "인문",
+  "major": "환경자원경제학과",
+  "value": [
+   11,
+   49
+  ],
+  "label": "유형 I",
+  "source": "진학어플라이 2025학년도 경쟁률 마감표"
+ }
+]

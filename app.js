@@ -73,16 +73,23 @@ function setOptions(select, values) {
   if ([...select.options].some(option => option.value === selected)) select.value = selected;
 }
 
+const majorText = (row) => row.label ? row.major + " · " + row.label : row.major;
+
+function rateTag(row, key) {
+  if (row.pool?.[key]) return '<span class="rate-tag">묶음</span>';
+  return row.check?.includes(key) ? '<span class="rate-tag">확인 필요</span>' : "";
+}
+
 function showTable(row, index) {
   const delta = change(row);
   const deltaClass = delta == null ? "missing" : delta < 0 ? "delta-down" : delta > 0 ? "delta-up" : "";
   const former = row.comparison ? '<span class="former-name">2025 ' + escape(row.comparison.previousName) +
     '</span>' : row.review ? '<span class="former-name">모집단위 확인 중</span>' : '';
   return '<tr><td><span class="school-name">' + escape(row.school) +
-    '</span><button class="major-link" type="button" data-index="' + index + '">' + escape(row.major) +
+    '</span><button class="major-link" type="button" data-index="' + index + '">' + escape(majorText(row)) +
     '</button>' + former + '</td><td data-label="계열"><span class="field-badge">' + escape(row.field || "—") +
-    '</span></td><td data-label="2025 경쟁률">' + rateText(previousRate(row)) +
-    '</td><td data-label="2026 경쟁률" class="current">' + rateText(currentRate(row)) +
+    '</span></td><td data-label="2025 경쟁률">' + rateText(previousRate(row)) + rateTag(row, "y25") +
+    '</td><td data-label="2026 경쟁률" class="current">' + rateText(currentRate(row)) + rateTag(row, "y26") +
     '</td><td data-label="증감" class="' + deltaClass + '">' + deltaText(delta) +
     '</td><td data-label="2026 모집">' + peopleText(currentCapacity(row)) +
     '</td><td data-label="2026 전형요소" class="factor-cell">' + factorPreview(row) + noticePreview(row) + '</td></tr>';
@@ -98,7 +105,7 @@ function render() {
   const filtered = atSchool.filter(row => {
     if (field.value && row.field !== field.value) return false;
     if (!keywords.length) return true;
-    const text = fold([row.school, row.major, row.comparison?.previousName, row.division, row.field].join(" "));
+    const text = fold([row.school, row.major, row.label, row.comparison?.previousName, row.division, row.field].join(" "));
     return keywords.every(keyword => text.includes(keyword));
   }).sort(comparators[sort.value]);
 
@@ -229,21 +236,28 @@ function showDetail(row) {
   const newer = currentRate(row);
   const max = Math.max(older ?? 0, newer ?? 0, 1);
   byId("detail-meta").textContent = [row.school, row.field, trackName[row.track]].filter(Boolean).join(" · ");
-  byId("detail-title").textContent = row.major;
-  const years = [[2025, row.y25], [2026, row.y26]];
-  const comparison = years.map(([year, values]) => {
+  byId("detail-title").textContent = majorText(row);
+  const years = [[2025, row.y25, row.pool?.y25], [2026, row.y26, row.pool?.y26]];
+  const comparison = years.map(([year, values, pool]) => {
     const rate = values?.[2] ?? null;
     const current = year === 2026;
     const width = rate == null ? 0 : rate / max * 100;
     return '<div class="detail-year' + (current ? ' current-year' : '') + '"><div class="year-heading"><strong>' + year +
       '학년도</strong><span class="year-rate">' + rateText(rate) + (rate == null ? '' : '<small>대 1</small>') +
       '</span></div><div class="bar-track" aria-hidden="true"><div class="bar' + (current ? ' new' : '') +
-      '" style="width:' + width + '%"></div></div><p>모집 ' + peopleText(values?.[0]) +
-      '<br>지원 ' + peopleText(values?.[1]) + '</p></div>';
+      '" style="width:' + width + '%"></div></div><p>모집 ' + peopleText(values?.[0]) + (pool ? ' (묶음 전체)' : '') +
+      '<br>지원 ' + peopleText(values?.[1]) + (pool ? ' (이 모집단위) · 묶음 전체 ' + peopleText(pool[1]) : '') + '</p></div>';
   }).join("");
+  const poolNote = Object.entries(row.pool || {}).map(([key, [units, applicants]]) => '<p class="detail-note"><strong>20' +
+    key.slice(1) + '학년도 묶음 모집</strong><br>모집인원과 경쟁률은 ' + units + '개 모집단위를 묶어 뽑은 전체 값이고, 지원인원만 이 모집단위 값입니다. 묶음 전체 지원 ' +
+    number.format(applicants) + '명 ÷ 모집 ' + number.format(row[key][0]) + '명 = ' + rateText(row[key][2]) + '</p>').join("");
+  const checkNote = (row.check || []).map(key => '<p class="detail-note"><strong>20' + key.slice(1) +
+    '학년도 수치 확인 필요</strong><br>원본 엑셀의 경쟁률이 지원÷모집과 맞지 않고, 묶음 모집으로도 설명되지 않습니다. 원문 확인 전까지 원본 값을 그대로 보여 줍니다.</p>').join("");
+  const typeNote = row.label ? '<p class="detail-note"><strong>' + escape(row.label) + '</strong><br>같은 모집단위를 전형 유형별로 따로 뽑았습니다. 유형명은 ' +
+    escape(row.labelSource) + '에서 모집·지원인원이 같은 행을 찾아 붙였습니다.</p>' : "";
   const warning = row.blocked ? '<p class="detail-note">같은 대학·계열·모집단위가 원본에 여러 행으로 있어 연도별 행을 개별 표시합니다.</p>' : "";
   byId("detail-content").innerHTML = detailNotice(row) + '<h3 class="detail-label">경쟁률 비교</h3><div class="detail-values">' +
-    comparison + '</div>' + comparisonNote(row) + fixedNote(row) + warning +
+    comparison + '</div>' + comparisonNote(row) + typeNote + poolNote + checkNote + fixedNote(row) + warning +
     '<h3 class="detail-label">2026학년도 전형요소</h3>' + detailPlans(row);
   detail.showModal();
 }
