@@ -31,8 +31,16 @@ const isCurrentYear = () => year.value === "2027";
 const sameUnitKey = (row) => [row.school, row.track, fold(row.major).replace(/[·ㆍ]/g, "")].join("|");
 const historicalUnits = new Map();
 const currentUnits = new Map();
+const labels = new WeakMap();
 for (const [records, index] of [[data?.records, historicalUnits], [current?.records, currentUnits]]) {
   for (const row of records || []) {
+    const year = index === currentUnits ? 2027 : row.y26 ? 2026 : 2025;
+    const info = admissionLabels.describe(row.school, row.major, year, row.track);
+    if (year === 2026 && row.school === '가천대') {
+      info.tags = info.tags.map(tag => '2026 ' + tag);
+      if (info.detail) info.detail = '2026학년도 ' + info.detail;
+    }
+    labels.set(row, info);
     const key = sameUnitKey(row);
     index.set(key, index.has(key) ? null : row);
   }
@@ -85,7 +93,13 @@ function setOptions(select, values) {
   if ([...select.options].some(option => option.value === selected)) select.value = selected;
 }
 
-const majorText = (row) => row.label ? row.major + " · " + row.label : row.major;
+const majorText = (row) => [labels.get(row).name, row.label].filter(Boolean).join(" · ");
+function majorTags(row) {
+  return labels.get(row).tags.map(tag => '<span class="major-tag' + (tag.includes('필수') ? ' requirement' : '') + '">' + escape(tag) + '</span>').join('');
+}
+function majorHeading(row) {
+  byId("detail-title").innerHTML = escape(majorText(row)) + majorTags(row);
+}
 
 function rateTag(row, key) {
   if (row.pool?.[key]) return '<span class="rate-tag">묶음</span>';
@@ -99,12 +113,12 @@ function showTable(row, index) {
     '</span>' : row.review ? '<span class="former-name">모집단위 확인 중</span>' : '';
   return '<tr><td><span class="school-name">' + escape(row.school) +
     '</span><button class="major-link" type="button" data-index="' + index + '">' + escape(majorText(row)) +
-    '</button>' + former + '</td><td data-label="계열"><span class="field-badge">' + escape(row.field || "—") +
+    '</button>' + majorTags(row) + former + '</td><td data-label="계열"><span class="field-badge">' + escape(row.field || "—") +
     '</span></td><td data-label="2025 경쟁률">' + rateText(previousRate(row)) + rateTag(row, "y25") +
     '</td><td data-label="2026 경쟁률" class="current">' + rateText(currentRate(row)) + rateTag(row, "y26") +
     '</td><td data-label="증감" class="' + deltaClass + '">' + deltaText(delta) +
     '</td><td data-label="2026 모집">' + peopleText(currentCapacity(row)) +
-    '</td><td data-label="2026 전형요소" class="factor-cell">' + factorPreview(row) + noticePreview(row) + '</td></tr>';
+    '</td><td data-label="2026 전형요소" class="factor-cell">' + factorPreview(row) + (row.school === '가천대' && row.major === '간호학과' ? '' : noticePreview(row)) + '</td></tr>';
 }
 
 function previousCurrentUnit(row) {
@@ -131,8 +145,8 @@ function showCurrentTable(row, index) {
   const info = current.schools[row.school];
   const prior = previousCurrentUnit(row);
   return '<tr><td><span class="school-name">' + escape(row.school) +
-    '</span><button class="major-link" type="button" data-index="' + index + '">' + escape(row.major) +
-    '</button></td><td data-label="계열"><span class="field-badge">' + escape(row.field || "—") +
+    '</span><button class="major-link" type="button" data-index="' + index + '">' + escape(majorText(row)) +
+    '</button>' + majorTags(row) + '</td><td data-label="계열"><span class="field-badge">' + escape(row.field || "—") +
     '</span></td><td data-label="2026 경쟁률">' + rateText(prior?.[2]) +
     '</td><td data-label="2027 경쟁률" class="current">' + rateText(row.rate) +
     '</td><td data-label="2027 지원">' + peopleText(row.apps) +
@@ -182,7 +196,8 @@ function render() {
   const filtered = atSchool.filter(row => {
     if (field.value && row.field !== field.value) return false;
     if (!keywords.length) return true;
-    const text = fold([row.school, row.major, row.label, row.comparison?.previousName, row.division, row.field, ...(row.units || [])].join(" "));
+    const {name, tags} = labels.get(row);
+    const text = fold([row.school, row.major, row.label, row.comparison?.previousName, row.division, row.field, ...(row.units || []), name, ...tags].join(" "));
     return keywords.every(keyword => text.includes(keyword));
   });
   renderYearLabels(track);
@@ -316,7 +331,7 @@ function showDetail(row) {
   const newer = currentRate(row);
   const max = Math.max(older ?? 0, newer ?? 0, 1);
   byId("detail-meta").textContent = [row.school, row.field, trackName[row.track]].filter(Boolean).join(" · ");
-  byId("detail-title").textContent = majorText(row);
+  majorHeading(row);
   const years = [[2025, row.y25, row.pool?.y25], [2026, row.y26, row.pool?.y26]];
   const comparison = years.map(([year, values, pool]) => {
     const rate = values?.[2] ?? null;
@@ -336,7 +351,8 @@ function showDetail(row) {
   const typeNote = row.label ? '<p class="detail-note"><strong>' + escape(row.label) + '</strong><br>같은 모집단위를 전형 유형별로 따로 뽑았습니다. 유형명은 ' +
     escape(row.labelSource) + '에서 모집·지원인원이 같은 행을 찾아 붙였습니다.</p>' : "";
   const warning = row.blocked ? '<p class="detail-note">같은 대학·계열·모집단위가 원본에 여러 행으로 있어 연도별 행을 개별 표시합니다.</p>' : "";
-  byId("detail-content").innerHTML = detailNotice(row) + '<h3 class="detail-label">경쟁률 비교</h3><div class="detail-values">' +
+  const note = labels.get(row).detail;
+  byId("detail-content").innerHTML = (detailNotice(row) || (note ? '<p class="detail-note">' + escape(note) + '</p>' : '')) + '<h3 class="detail-label">경쟁률 비교</h3><div class="detail-values">' +
     comparison + '</div>' + comparisonNote(row) + typeNote + poolNote + checkNote + fixedNote(row) + warning +
     '<h3 class="detail-label">2026학년도 전형요소</h3>' + detailPlans(row);
   detail.showModal();
@@ -346,7 +362,9 @@ function showCurrentDetail(row) {
   const info = current.schools[row.school];
   const prior = previousCurrentUnit(row);
   byId("detail-meta").textContent = [row.school, row.division, row.field, trackName[row.track]].filter(Boolean).join(" · ");
-  byId("detail-title").textContent = row.major;
+  majorHeading(row);
+  const note = labels.get(row).detail || admissionLabels.note(row.note);
+  const schoolNote = admissionLabels.note(info.note);
   const older = prior ? '<div class="detail-year"><div class="year-heading"><strong>2026학년도</strong>' +
     '<span class="year-rate">' + rateText(prior[2]) + '</span></div><p>모집 ' + peopleText(prior[0]) +
     '<br>지원 ' + peopleText(prior[1]) + '</p></div>' : "";
@@ -356,8 +374,8 @@ function showCurrentDetail(row) {
     '</span></div><p>모집 ' + escape(currentSeatsText(row)) + '<br>지원 ' + peopleText(row.apps) +
     '<br>' + escape(currentRateStatus(info)) + '</p></div></div>' +
     (row.units ? '<p class="detail-note"><strong>공동 모집 범위</strong><br>' + escape(row.units.join(" · ")) + '</p>' : "") +
-    (row.note ? '<p class="detail-note">' + escape(row.note) + '</p>' : "") +
-    (info.note ? '<p class="detail-note">' + escape(info.note) + '</p>' : "") +
+    (note ? '<p class="detail-note">' + escape(note) + '</p>' : "") +
+    (schoolNote ? '<p class="detail-note">' + escape(schoolNote) + '</p>' : "") +
     '<p class="detail-note">' + currentLink("2027 모집요강", info.guide) +
     (info.rates ? ' · ' + currentLink("최신 지원현황", info.rates) : "") + '</p>';
   detail.showModal();
