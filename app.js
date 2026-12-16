@@ -195,6 +195,7 @@ function render() {
   setOptions(field, atSchool.map(row => row.field));
   const filtered = atSchool.filter(row => {
     if (field.value && row.field !== field.value) return false;
+    if (byId("only-rates").checked && (latest ? row.rate : currentRate(row)) == null) return false;
     if (!keywords.length) return true;
     const {name, tags} = labels.get(row);
     const text = fold([row.school, row.major, row.label, row.comparison?.previousName, row.division, row.field, ...(row.units || []), name, ...tags].join(" "));
@@ -395,6 +396,7 @@ if (data) {
     if (event.target !== search) resetPage();
   });
   search.addEventListener("input", resetPage);
+  byId("only-rates").addEventListener("change", resetPage);
   byId("reset-filters").addEventListener("click", () => {
     const selectedYear = year.value;
     filters.reset();
@@ -405,16 +407,19 @@ if (data) {
     if (page > 1) {
       page--;
       render();
+      byId("result-summary").scrollIntoView({block:"start"});
     }
   });
   byId("next").addEventListener("click", () => {
     if (page < totalPages) {
       page++;
       render();
+      byId("result-summary").scrollIntoView({block:"start"});
     }
   });
   results.addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-index]");
+    if (window.getSelection().toString() || event.target.closest("a")) return;
+    const button = event.target.closest("tr")?.querySelector("button[data-index]");
     if (button) (isCurrentYear() ? showCurrentDetail : showDetail)(rowsOnPage[Number(button.dataset.index)]);
   });
   detail.addEventListener("click", (event) => {

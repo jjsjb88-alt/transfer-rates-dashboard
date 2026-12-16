@@ -4,42 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="2025~2027학년도 대학별 편입 경쟁률과 모집인원을 확인합니다.">
-  <meta name="theme-color" content="#ffbf00">
+  <meta name="theme-color" content="#115949">
   <title>편입 통합검색 · 에듀윌</title>
-  <link rel="stylesheet" href="styles.css?v=20261216">
+  <link rel="stylesheet" href="styles.css?v=20261217">
   <script src="data.js" defer></script>
   <script src="data-2027.js?v=20261202-sj-khu" defer></script>
   <script src="data-2027-dec04.js" defer></script>
   <script src="data-2027-dec10.js?v=20261211" defer></script>
-  <script src="major-labels.js?v=20261216" defer></script>
-  <script src="app.js?v=20261216" defer></script>
+  <script src="major-labels.js?v=20261217" defer></script>
+  <script src="app.js?v=20261217" defer></script>
 </head>
 <body>
   <header class="masthead">
     <div class="layout masthead-inner">
       <span class="brand">
-        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-        <strong>에듀윌</strong><span class="brand-context">편입 상담</span>
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i></span>
+        <strong>에듀윌 편입</strong><span class="brand-context">입시정보</span>
       </span>
-      <span class="masthead-context">2025~2027학년도</span>
+      <a class="masthead-context" href="https://jjsjb88-alt.github.io/eduwill-placement/quotas/">모집인원·전형일정 ↗</a>
     </div>
   </header>
 
   <main class="layout dashboard">
     <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">편입 통합검색</h1>
-      <p class="developer-credit"><span>개발자</span><strong>서정빈</strong></p>
-      <div class="hero-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h1 id="page-title">대학별 편입 경쟁률</h1>
+      <span class="years">2025 – 2027학년도</span>
     </section>
 
     <section aria-label="경쟁률 검색과 결과">
       <form class="controls" id="filters">
         <div class="search-row">
           <label class="search-field">
-            <span>대학·모집단위</span>
+            <span class="sr-only">대학·모집단위</span>
             <span class="search-input">
               <span class="search-icon" aria-hidden="true"></span>
-              <input id="keyword" type="search" placeholder="예: 가천대 경영" autocomplete="off">
+              <input id="keyword" type="search" placeholder="대학 또는 학과로 검색" autocomplete="off">
             </span>
           </label>
           <fieldset class="tracks">
@@ -67,7 +66,8 @@
 
       <div class="results-heading">
         <div><h2>모집단위별 경쟁률</h2><p id="result-summary" aria-live="polite">자료를 불러오는 중입니다.</p></div>
-        <p class="key">경쟁률 단위 <strong>대 1</strong></p>
+        <label class="only-rates"><input id="only-rates" type="checkbox" form="filters"> 경쟁률 공개 학과만</label>
+        <p class="key">단위 <strong>대 1</strong></p>
       </div>
       <p class="year-status" id="year-status" hidden></p>
       <div id="table-frame" class="table-frame" hidden>
@@ -91,6 +91,7 @@
         <p>같은 대학·계열·전형의 모집단위를 비교합니다. 명칭이 달라진 경우에는 선발 단위의 연속성을 확인한 쌍을 연결하고 이전 명칭을 표시합니다. 모집 범위가 달라졌거나 연결 근거가 부족하면 연도별 행을 유지하고 증감은 ‘—’로 표시합니다.</p>
         <p>모집단위를 선택하면 단계별 반영요소와 비고를 확인할 수 있습니다. 반영비율·배점과 P/F는 원본 기준입니다. 원본의 음수 모집인원은 기존 대시보드와 같이 절댓값으로 표시합니다.</p>
       </details>
+      <p class="developer-credit">개발 서정빈</p>
     </section>
   </main>
 
