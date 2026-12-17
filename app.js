@@ -397,6 +397,13 @@ if (data) {
   });
   search.addEventListener("input", resetPage);
   byId("only-rates").addEventListener("change", resetPage);
+  document.addEventListener("keydown", event => {
+    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || event.isComposing ||
+        event.target.matches("input, select, textarea") || document.querySelector("dialog[open]")) return;
+    event.preventDefault();
+    search.focus();
+    search.select();
+  });
   byId("reset-filters").addEventListener("click", () => {
     const selectedYear = year.value;
     filters.reset();
