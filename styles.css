@@ -83,6 +83,8 @@ th { font-size: .85rem; font-weight: 700; white-space: nowrap; }
 th:first-child { width: 31%; }
 td { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: .98rem; }
 td:first-child { white-space: normal; }
+td.seat-info { white-space:normal; min-width:8em; max-width:15em; word-break:keep-all; line-height:1.45; font-size:.9rem }
+.detail-values:has(> :nth-child(3)) { grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)) }
 tbody tr:nth-child(even) { background: #fcfdfd; }
 tbody tr:hover, tbody tr:focus-within { background: #eff4fa; }
 tbody tr:last-child td { border-bottom: 0; }
@@ -137,7 +139,7 @@ dialog::backdrop { background: #241d0c9c; }
 .bar-track { background: #e4e7ed; height: 7px; border-radius: 5px; overflow: hidden; margin-top: 7px; }
 .bar { background: #90a7a1; height: 100%; }
 .bar.new { background: #2d5695; }
-.detail-year p { margin: .45rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.detail-year p { word-break:keep-all; margin: .45rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
 .detail-note { font-size: .93rem; line-height: 1.62; color: var(--muted); }
 .detail-note a { color: #243d68; white-space: nowrap; }
 .admission-plan { margin-top: 10px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px; }
